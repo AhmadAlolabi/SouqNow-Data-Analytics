@@ -60,11 +60,16 @@ for column in ["country", "order_status", "category"]:
     print(column, ":\n", cleaned_df[column].value_counts())
 print("Unique Cities:", cleaned_df["city"].nunique())
 print("Cities with Extra Spaces:", (cleaned_df["city"] != cleaned_df["city"].str.strip()).sum())
+product_names = df.groupby("product_id")["product_name"].nunique()
+product_categories = df.groupby("product_id")["category"].nunique()
+print("Product IDs with Multiple Names:", (product_names > 1).sum())
+print("Product IDs with Multiple Categories:", (product_categories > 1).sum())
 text_columns = ["order_id", "customer_id", "product_id", "order_status", "country",
                 "state", "city", "category", "sub_category", "product_name",
                 "customer_name", "brand", "payment_method"]
 for column in text_columns:
     cleaned_df[column] = cleaned_df[column].str.strip().replace("", pd.NA)
+
 
 # Filter invalid, cancelled and test records.
 # Keep flagged shipping/delivery dates and optional descriptive fields missing.
