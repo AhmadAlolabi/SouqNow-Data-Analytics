@@ -27,7 +27,7 @@ The project uses an e-commerce dataset containing 10,000 order records to perfor
 
 | File | Description |
 |---|---|
-| main.py | Data cleaning and preparation |
+| task2.py | Data cleaning and preparation |
 | task4.py | Data structures implementation and testing |
 | task5.py | Data analysis and visualisation |
 | task6.py | Algorithm performance evaluation |
