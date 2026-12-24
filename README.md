@@ -66,7 +66,7 @@ pip install pandas matplotlib
 Run the Python files in the following order:
 
 ```bash
-python main.py
+python task2.py
 python task4.py
 python task5.py
 python task6.py
